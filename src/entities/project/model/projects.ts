@@ -9,6 +9,116 @@ import type { Project } from './types';
  */
 export const projects: Project[] = [
   {
+    slug: 'avtomaster',
+    title: 'AvtoMaster',
+    tagline: 'Car repair shop website with 168 priced jobs and booking',
+    description:
+      'A website for a car repair shop: 14 service directions, each with its own page, a price list of 168 jobs, a four-step repair process and booking straight from any price row — built as a demo for real repair shops.',
+    category: 'Auto service',
+    kind: 'Client demo',
+    year: 2026,
+    role: 'Design and development',
+    stack: ['PHP 8', 'SQLite', 'JavaScript', 'CSS', 'Apache', 'Content Security Policy'],
+    links: { live: 'https://demo-maket-avtoservic.ru/avto/' },
+    domain: 'demo-maket-avtoservic.ru/avto',
+    color: '#e8431e',
+    cover: '/projects/avtomaster/cover.jpg',
+    gallery: [
+      '/projects/avtomaster/shot-1.jpg',
+      '/projects/avtomaster/shot-2.jpg',
+      '/projects/avtomaster/shot-3.jpg',
+    ],
+    mobile: '/projects/avtomaster/mobile.jpg',
+    overview:
+      'AvtoMaster is a demo I show to owners of car repair shops: their own site, ready to be filled with their address, prices and photos. Car owners come with one fear — that the bill will grow after the car is already on the lift — so the whole site is about prices named up front.',
+    challenge:
+      'A repair shop does dozens of different jobs, and a visitor looks for one: “how much is a timing belt”. The catalog had to be big enough to be useful yet easy to scan, and the site had to stand apart from the usual template with a stock photo of a smiling mechanic.',
+    solution:
+      'The catalog is data in PHP: 14 directions, groups of jobs and 168 jobs with a starting price and duration. Every direction gets its own page and all prices are collected on one page; any “Book” button carries the chosen job into the single booking form on the home page. The look is a night garage: black and cream, one signal orange, condensed capitals, black-and-white photos with grain and a tachometer of ticks that lights up step by step in “How the repair goes”. The header shows the local time and whether the shop is open right now.',
+    features: [
+      {
+        title: 'Catalog of 168 jobs',
+        description: '14 directions, each with its own page: types of work, a price table and the repair stages.',
+      },
+      {
+        title: 'Booking from any price',
+        description: 'Every “Book” button opens the home page form with the job already filled in.',
+      },
+      {
+        title: 'How the repair goes',
+        description: 'A pinned screen where a tachometer of ticks lights up as the four steps go by.',
+      },
+      {
+        title: 'Open right now',
+        description: 'The header shows the city time and “open until…” or “we open tomorrow at…”.',
+      },
+      {
+        title: 'Safe public demo',
+        description: 'No personal data, no cookies, no third-party requests, closed API and a strict CSP.',
+      },
+    ],
+    results: [
+      { value: 168, label: 'Jobs with prices' },
+      { value: 14, label: 'Service pages' },
+      { value: 52, label: 'Automated checks' },
+    ],
+    learnings:
+      'People trust a repair shop that shows its prices: a long, honest price list sells better than any slogan.',
+  },
+  {
+    slug: 'demozub',
+    title: 'DemoZub',
+    tagline: 'Dental clinic website with doctors, prices and online booking',
+    description:
+      'A premium website for a private dental clinic: a hero slider, services with prices, doctors filtered by specialty, a first-visit guide, documents, FAQ and booking where the patient picks a service and a doctor — built as a demo for real clinics.',
+    category: 'Healthcare',
+    kind: 'Client demo',
+    year: 2026,
+    role: 'Design and development',
+    stack: ['PHP 8', 'SQLite', 'JavaScript', 'Lenis', 'CSS'],
+    links: { live: 'https://demo-maket-avtoservic.ru/dental/' },
+    domain: 'demo-maket-avtoservic.ru/dental',
+    color: '#0b52c8',
+    cover: '/projects/demozub/cover.jpg',
+    gallery: ['/projects/demozub/shot-1.jpg', '/projects/demozub/shot-2.jpg', '/projects/demozub/shot-3.jpg'],
+    mobile: '/projects/demozub/mobile.jpg',
+    overview:
+      'DemoZub is a demo for dental clinics that have no website or only a booking widget. One codebase serves any number of clinics: each gets its own settings file, and a link with its name opens the site with its brand, address and contacts.',
+    challenge:
+      'Clinic owners have seen plenty of template sites. This one had to look expensive and calm, work smoothly on an old phone and still answer the patient’s questions: what it costs, who the doctor is and how to book.',
+    solution:
+      'A full-screen hero slider, services and prices in a single cobalt block, doctor cards with a filter by specialty and booking in two choices: service and doctor. Smooth scrolling and scroll animations run on desktop, while phones get a light mode without heavy effects. The backend is PHP with SQLite and a clinic dashboard for requests; in the public demo it is locked, and the site sends no requests to third-party servers.',
+    features: [
+      {
+        title: 'Services and prices',
+        description: 'Seven directions in one block: pick one to see a photo, a description and the price list.',
+      },
+      {
+        title: 'Doctors',
+        description: 'Cards with experience and specialization, a filter by specialty and “Book this doctor”.',
+      },
+      {
+        title: 'Booking in two choices',
+        description: 'A service and a doctor or “any available”, with the starting price shown right away.',
+      },
+      {
+        title: 'One code for many clinics',
+        description: 'Each clinic is a settings file; the link opens the site with its name, address and contacts.',
+      },
+      {
+        title: 'Light mode for phones',
+        description: 'Without smooth scrolling and parallax on phones, so the site does not lag on weak devices.',
+      },
+    ],
+    results: [
+      { value: 7, label: 'Service directions' },
+      { value: 4, label: 'Doctors with a filter' },
+      { value: 0, label: 'Third-party requests' },
+    ],
+    learnings:
+      'A premium feel comes from restraint: big photos, one accent color and nothing that makes a phone stutter.',
+  },
+  {
     slug: 'vellum',
     title: 'Vellum',
     tagline: 'Clothing store with a catalog, cart and customer accounts',
