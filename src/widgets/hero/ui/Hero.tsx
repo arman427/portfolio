@@ -34,12 +34,13 @@ export function Hero() {
 
             const mm = gsap.matchMedia();
             mm.add(RISE, () => {
+                // Resize the frame itself so the browser paints tabs and images at their final pixel size.
                 gsap.fromTo(
                     target,
-                    { y: 72, scale: 0.94 },
+                    { top: 72, "--frame-inset": "3%" },
                     {
-                        y: 0,
-                        scale: 1,
+                        top: 0,
+                        "--frame-inset": "0%",
                         ease: "none",
                         scrollTrigger: {
                             trigger,

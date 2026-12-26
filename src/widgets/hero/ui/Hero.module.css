@@ -171,8 +171,11 @@
 }
 
 .rise {
-    transform-origin: 50% 0;
-    will-change: transform;
+    --frame-inset: 0%;
+    position: relative;
+    padding-inline: var(--frame-inset);
+    /* Reserve the height lost on both sides of the 16:10 preview. */
+    padding-bottom: calc(2 * var(--frame-inset) * 10 / 16);
 }
 
 @media (min-width: 640px) {
@@ -186,6 +189,11 @@
 }
 
 @media (min-width: 1024px) {
+    /* The desktop preview is 2:1. */
+    .rise {
+        padding-bottom: var(--frame-inset);
+    }
+
     .top {
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
         align-items: center;
