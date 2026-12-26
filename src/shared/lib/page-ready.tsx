@@ -33,8 +33,7 @@ export function PageReady() {
         const target = getHashTarget(hash);
         if (!target) return;
         // Pass a measured offset, not the element: Lenis resolves elements
-        // against its own scroll value, which goes stale while it is stopped
-        // (preloader) and ScrollTrigger.refresh() moves the window underneath.
+        // against its own scroll value, which can go stale during a refresh.
         // Re-measure first too — pin spacers just grew the page, and Lenis
         // would clamp the jump to the old (shorter) scroll limit.
         lenis?.resize();

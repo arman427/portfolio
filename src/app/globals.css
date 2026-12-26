@@ -184,11 +184,6 @@
     animation-delay: calc(60ms + var(--enter-i, 0) * 50ms);
 }
 
-/* On the home page the entrance waits until the preloader starts lifting. */
-body:has([data-preloader]:not([data-state="leaving"])) [data-enter] {
-    animation-play-state: paused;
-}
-
 /* A stored non-default language is applied after hydration: keep the page
    hidden until the translated copy is in place, so English never flashes. */
 html.locale-pending body {

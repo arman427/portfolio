@@ -34,11 +34,6 @@ npm run typecheck
 и укажите путь в `heroPhotoSrc` (`src/widgets/hero/model/content.ts`). Пока там `null`, на первом
 экране пустая рамка того же размера, без надписей.
 
-**Прелоадер** (`src/widgets/preloader`) — только на главной и только при полной загрузке страницы:
-считает до 100, пока грузятся шрифты, фото и первый скриншот, и уезжает вверх. Повторный заход в той же
-вкладке получает короткую версию, переход на главную внутри сайта — без прелоадера. Вход hero ждёт его
-(правило `body:has([data-preloader])` в `globals.css`).
-
 **Окно с проектами** под первым экраном приподнимается при скролле (scroll-linked parallax на GSAP
 ScrollTrigger, `Hero.tsx`). На телефонах и при `prefers-reduced-motion` стоит на месте.
 
@@ -72,7 +67,7 @@ src/
 │  └─ layout.tsx       глобальные виджеты: Header, Footer, TransitionOverlay
 ├─ views/              слой pages (переименован, чтобы не конфликтовать с Next.js)
 │  ├─ home/  project/  not-found/
-├─ widgets/            hero/ about/ work/ services/ stack/ contact/ header/ footer/ preloader/ page-transition/
+├─ widgets/            hero/ about/ work/ services/ stack/ contact/ header/ footer/ page-transition/
 ├─ features/           copy-email/ switch-locale/
 ├─ entities/
 │  └─ project/         модель, данные, селекторы, ProjectWindow

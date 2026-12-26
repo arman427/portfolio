@@ -30,7 +30,7 @@ export type ParticleFrame = {
  */
 export class ParticleField {
   readonly points: THREE.Points;
-  /** Tweened from 0 to 1 when the preloader finishes. */
+  /** Tweened from 0 to 1 when the demo opens. */
   readonly intro = { value: 0 };
 
   private readonly geometry = new THREE.BufferGeometry();
