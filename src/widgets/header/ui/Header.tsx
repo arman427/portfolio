@@ -10,7 +10,7 @@ import { useAppStore } from "@/shared/model/app-store";
 import { Button } from "@/shared/ui/button";
 import { Container } from "@/shared/ui/container";
 import { TransitionLink } from "@/shared/ui/transition-link";
-import { useNavPills } from "../lib/use-nav-pills";
+import { useNavPill } from "../lib/use-nav-pill";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
 
@@ -40,7 +40,7 @@ export function Header() {
         pathname === routes.home && isNavItem(activeSection)
             ? activeSection
             : null;
-    const { listRef, listProps } = useNavPills(activeId);
+    const { pillRef, listRef, listProps } = useNavPill(activeId);
 
     return (
         <>
@@ -61,17 +61,14 @@ export function Header() {
                     </a>
 
                     <nav aria-label={dict.nav.mainLabel} className={styles.nav}>
+                        <span ref={pillRef} className={styles.pill} aria-hidden />
                         <ul
                             ref={listRef}
                             className={styles.navList}
                             {...listProps}
                         >
                             {navItems.map((id) => (
-                                <li
-                                    key={id}
-                                    data-id={id}
-                                    className={styles.navItem}
-                                >
+                                <li key={id} className={styles.navItem}>
                                     <TransitionLink
                                         href={routes.section(id)}
                                         aria-current={

@@ -54,62 +54,29 @@
 
 .nav {
     display: none;
-}
-
-/*
- * Two identical pills sit under the links, positioned by useNavPills:
- * ::before marks the section in view, ::after follows the pointer.
- * A visible pill slides to its next item across the ones in between;
- * a hidden one snaps into place (`-snap`) and fades in.
- */
-.navList {
-    --t-slide: 480ms;
     position: relative;
-    isolation: isolate;
-    display: flex;
-    gap: 4px;
 }
 
-.navList::before,
-.navList::after {
-    content: "";
+/* The background scales independently of the labels. */
+.pill {
     position: absolute;
-    inset-block: 0;
-    left: 0;
-    border-radius: 8px;
+    inset: 0;
+    transform-origin: left center;
+    border-radius: 11% / 8px;
     background-color: var(--bg-raised);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
     opacity: 0;
     pointer-events: none;
-    transition:
-        transform var(--t-slide) var(--ease),
-        width var(--t-slide) var(--ease),
-        opacity var(--t-menu) var(--ease);
+    transition: opacity 180ms ease;
 }
 
-.navList::before {
-    width: var(--active-w, 0px);
-    transform: translateX(var(--active-x, 0px));
-}
-
-.navList::after {
-    width: var(--hover-w, 0px);
-    transform: translateX(var(--hover-x, 0px));
-}
-
-.navList[data-active]::before,
-.navList[data-hover]::after {
-    opacity: 1;
-}
-
-.navList[data-active-snap]::before,
-.navList[data-hover-snap]::after {
-    transition-property: opacity;
+.navList {
+    position: relative;
+    display: flex;
+    gap: 4px;
 }
 
 .navItem {
-    position: relative;
-    z-index: 1;
     display: flex;
 }
 
@@ -124,9 +91,15 @@
     transition: color var(--t-menu) var(--ease);
 }
 
-.navLink:hover,
+.navLink:focus-visible,
 .navLink[aria-current] {
     color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .navLink:hover {
+        color: var(--text);
+    }
 }
 
 .actions {
