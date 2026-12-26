@@ -1,6 +1,4 @@
 .tabs {
-  display: flex;
-  gap: 2px;
   padding: 6px 6px 0;
   overflow-x: auto;
   background-color: var(--bg-deep);
@@ -9,6 +7,22 @@
 
 .tabs::-webkit-scrollbar {
   display: none;
+}
+
+/* Only the outer viewport resizes during the hero scroll animation. */
+.tabTrack {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+}
+
+.tabPill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform-origin: left bottom;
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
 }
 
 .tab {
@@ -24,9 +38,7 @@
   line-height: 1;
   color: var(--text-3);
   white-space: nowrap;
-  transition:
-    color var(--t-fast) var(--ease),
-    background-color var(--t-fast) var(--ease);
+  transition: color var(--t-menu) var(--ease);
 }
 
 /* Each project's own brand color, like a favicon */
@@ -42,13 +54,18 @@
   color: var(--text-2);
 }
 
-/* The open tab merges into the address bar; the brand orange marks it */
 .tab[aria-selected="true"] {
-  background-color: var(--bg-card);
   color: var(--text);
 }
 
-.tab[aria-selected="true"]::after {
+/* Keep the selected tab painted until the moving background is measured. */
+.tabPill,
+.tabPill:not([style]) ~ .tab[aria-selected="true"] {
+  background-color: var(--bg-card);
+}
+
+.tabPill::after,
+.tabPill:not([style]) ~ .tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: 0 12px auto;

@@ -5,6 +5,7 @@ import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 
 import type { Project } from '@/entities/project';
 import { routes } from '@/shared/config/navigation';
 import { useDictionary } from '@/shared/i18n';
+import { useSlidingPill } from '@/shared/lib/use-sliding-pill';
 import { BrowserFrame } from '@/shared/ui/browser-frame';
 import { Live } from '@/shared/ui/live';
 import { TextLink } from '@/shared/ui/text-link';
@@ -16,6 +17,9 @@ type HeroShowcaseProps = {
   labels: { tabsLabel: string; caseLink: string };
 };
 
+const selectedTab = (row: HTMLDivElement) =>
+  row.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+
 /**
  * The hero's visual: one browser window with a tab per live project. Tabs
  * follow the WAI-ARIA pattern (arrows, Home, End); the screen opens the case.
@@ -23,6 +27,7 @@ type HeroShowcaseProps = {
 export function HeroShowcase({ projects, labels }: HeroShowcaseProps) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { listRef, pillRef } = useSlidingPill(active, selectedTab);
   const dict = useDictionary();
   const id = useId();
   const project = projects[active];
@@ -49,25 +54,28 @@ export function HeroShowcase({ projects, labels }: HeroShowcaseProps) {
 
   const tabStrip = (
     <div role="tablist" aria-label={labels.tabsLabel} className={styles.tabs} onKeyDown={onKeyDown}>
-      {projects.map((item, index) => (
-        <button
-          key={item.slug}
-          ref={(node) => {
-            tabs.current[index] = node;
-          }}
-          type="button"
-          role="tab"
-          id={`${id}-tab-${index}`}
-          aria-selected={index === active}
-          aria-controls={`${id}-panel`}
-          tabIndex={index === active ? 0 : -1}
-          onClick={() => setActive(index)}
-          className={styles.tab}
-          style={{ '--tab-color': item.color } as CSSProperties}
-        >
-          {item.title}
-        </button>
-      ))}
+      <div ref={listRef} className={styles.tabTrack}>
+        <span ref={pillRef} className={styles.tabPill} aria-hidden />
+        {projects.map((item, index) => (
+          <button
+            key={item.slug}
+            ref={(node) => {
+              tabs.current[index] = node;
+            }}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${index}`}
+            aria-selected={index === active}
+            aria-controls={`${id}-panel`}
+            tabIndex={index === active ? 0 : -1}
+            onClick={() => setActive(index)}
+            className={styles.tab}
+            style={{ '--tab-color': item.color } as CSSProperties}
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
     </div>
   );
 
