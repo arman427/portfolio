@@ -79,6 +79,8 @@
 }
 
 .toTop {
+    /* Keep this last control above the fixed blur at the end of the page. */
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 6px;

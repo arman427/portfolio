@@ -1,0 +1,53 @@
+.blur {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  height: min(20svh, 168px);
+  pointer-events: none;
+}
+
+/* Stagger the fades so the strongest blur only reaches the bottom edge. */
+.blur > span {
+  position: absolute;
+  inset: auto 0 0;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(transparent, black);
+  mask-image: linear-gradient(transparent, black);
+  -webkit-backdrop-filter: blur(var(--radius));
+  backdrop-filter: blur(var(--radius));
+}
+
+.blur > span:nth-child(1) {
+  --radius: 6px;
+}
+
+.blur > span:nth-child(2) {
+  --radius: 12px;
+  height: 86%;
+}
+
+.blur > span:nth-child(3) {
+  --radius: 22px;
+  height: 72%;
+}
+
+.blur > span:nth-child(4) {
+  --radius: 36px;
+  height: 56%;
+}
+
+@media (max-width: 767px) {
+  .blur {
+    height: min(12svh, 96px);
+  }
+
+  .blur > span:nth-child(4) {
+    display: none;
+  }
+}
+
+@media print, (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .blur {
+    display: none;
+  }
+}

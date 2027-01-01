@@ -5,6 +5,7 @@ import { TransitionOverlay } from "@/widgets/page-transition";
 import { fontVariables } from "@/shared/config/fonts";
 import { localeBootScript } from "@/shared/i18n/config";
 import { siteConfig } from "@/shared/config/site";
+import { BottomBlur } from "@/shared/ui/bottom-blur";
 import { AppProviders, LocaleBoundary } from "./_providers";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         <main>{children}</main>
                         <Footer />
                     </LocaleBoundary>
+                    <BottomBlur />
                     <TransitionOverlay />
                 </AppProviders>
             </body>
